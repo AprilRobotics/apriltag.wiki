@@ -1,5 +1,18 @@
 This page will guide you through the process of setting up AprilTag.
 
+##### Table of Contents 
+- [Choosing a Tag Family](#choosing-a-tag-family)
+- [Getting Started with the Detector](#getting-started-with-the-detector)
+  * [Python](#python)
+  * [C](#c)
+  * [Matlab](#matlab)
+  * [Julia](#julia)
+- [Tuning the Detector Parameters](#tuning-the-detector-parameters)
+  * [Increasing speed.](#increasing-speed)
+  * [Increasing detection distance.](#increasing-detection-distance)
+- [Pose Estimation.](#pose-estimation)
+
+
 # Choosing a Tag Family
 For the vast majority of applications, the tagStandard41h12 family will be the correct choice. You can find the images for the tags in the [apriltag-imgs repo](https://github.com/AprilRobotics/apriltag-imgs). Scale up the images in your favorite editor and print them out.
 
@@ -51,6 +64,35 @@ Provided by third-party [here](https://github.com/alddiaz/MATLAB_AprilTag3).
 ## Julia
 
 Provided by third-party [here](https://github.com/JuliaRobotics/AprilTags.jl)
+
+# Tuning the Detector Parameters
+## Increasing speed.
+Increasing the quad_decimate parameter will increase the speed of the detector at the cost of detection distance.  If you have extra cpu cores to throw at the problem then you can increase nthreads. If your image is somewhat noisy, increasing the quad_sigma parameter can increase speed.
+
+## Increasing detection distance.
+First choose an example image and run the detector with debug=1 to generate the debug images. These show the detector's output at each step in the detection pipeline.
+If the border of your tag is not being detected as a quadrilateral, decrease quad_decimate (all the way to 1 if necessary).
+If the border of the tag is detected then experiment with changing decode_sharpening.
+
+# Pose Estimation.
+We provide a method for computing the pose of the tag as follows (alternately use OpenCv with SOLVEPNP_IPPE_SQUARE)
+    // First create an apriltag_detection_info_t struct using your known parameters.
+    apriltag_detection_info_t info;
+    info.det = det;
+    info.tagsize = tagsize;
+    info.fx = fx;
+    info.fy = fy;
+    info.cx = cx;
+    info.cy = cy;
+    
+    // Then call estimate_tag_pose.
+    apriltag_pose_t pose;
+    double err = estimate_tag_pose(&info, &pose);
+
+// Do something with pose.
+...
+
+
 
 
 
