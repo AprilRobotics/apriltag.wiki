@@ -76,6 +76,7 @@ If the border of the tag is detected then experiment with changing decode_sharpe
 
 # Pose Estimation.
 We provide a method for computing the pose of the tag as follows (alternately use OpenCv with SOLVEPNP_IPPE_SQUARE)
+
     // First create an apriltag_detection_info_t struct using your known parameters.
     apriltag_detection_info_t info;
     info.det = det;
