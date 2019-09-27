@@ -89,9 +89,8 @@ We provide a method for computing the pose of the tag as follows (alternately us
     // Then call estimate_tag_pose.
     apriltag_pose_t pose;
     double err = estimate_tag_pose(&info, &pose);
-
-// Do something with pose.
-...
+    // Do something with pose.
+    ...
 
 
 
