@@ -75,7 +75,7 @@ If the border of your tag is not being detected as a quadrilateral, decrease qua
 If the border of the tag is detected then experiment with changing decode_sharpening.
 
 # Pose Estimation.
-We provide a method for computing the pose of the tag as follows (alternately use OpenCv with SOLVEPNP_IPPE_SQUARE)
+We provide a method for computing the pose of the tag as follows (alternately use OpenCv with SOLVEPNP_IPPE_SQUARE). You will need to include the apriltag_pose.h header file and then call the estimate_tag_pose function as follows:
 
     // First create an apriltag_detection_info_t struct using your known parameters.
     apriltag_detection_info_t info;
@@ -92,7 +92,9 @@ We provide a method for computing the pose of the tag as follows (alternately us
     // Do something with pose.
     ...
 
-
-
-
+where the parameters are as follows:
+  `det`: The tag detection struct (april_detection_t).
+  `tagsize`: The size of the tag in meters. Each tag design has a black border and a white border, but some designs have the white border on the inside and some have the black border on the inside. The tagsize is thus measured from where the two borders meet, see the figure below for an example.
+  `fx`, `fy`: The camera's focal length (in pixels). For most cameras `fx` and `fy` will be equal or nearly so.
+  `cx`, `cy`: The camera's focal center (in pixels). For most cameras this will be approximately the same as the image center. 
 
