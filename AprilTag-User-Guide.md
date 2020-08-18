@@ -93,8 +93,8 @@ We provide a method for computing the pose of the tag as follows (alternately us
     ...
 
 where the parameters are as follows:
-  `det`: The tag detection struct (april_detection_t).
-  `tagsize`: The size of the tag in meters. Each tag design has a black border and a white border, but some designs have the white border on the inside and some have the black border on the inside. The tagsize is thus measured from where the two borders meet, see the figure below for an example.
-  `fx`, `fy`: The camera's focal length (in pixels). For most cameras `fx` and `fy` will be equal or nearly so.
-  `cx`, `cy`: The camera's focal center (in pixels). For most cameras this will be approximately the same as the image center. 
+* `det`: The tag detection struct (april_detection_t).
+* `tagsize`: The size of the tag in meters. Each tag design has a black border and a white border, but some designs have the white border on the inside and some have the black border on the inside. The tagsize is thus measured from where the two borders meet, see the figure below for an example.
+* `fx`, `fy`: The camera's focal length (in pixels). For most cameras `fx` and `fy` will be equal or nearly so.
+* `cx`, `cy`: The camera's focal center (in pixels). For most cameras this will be approximately the same as the image center. 
 
