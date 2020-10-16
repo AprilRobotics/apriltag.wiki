@@ -98,3 +98,7 @@ where the parameters are as follows:
 * `fx`, `fy`: The camera's focal length (in pixels). For most cameras `fx` and `fy` will be equal or nearly so.
 * `cx`, `cy`: The camera's focal center (in pixels). For most cameras this will be approximately the same as the image center. 
 
+Note: The tag size should not be measured from the outside of the tag. The tag size is defined as the distance between the detection corners, or alternately, the length of the edge between the white border and the black border. The following illustration marks the detection corners with red Xs and the tag size with a red arrow for a tag from the 48h12Custom tag family.
+
+ ![The tag size is the width of the edge between the white and black borders.](https://april.eecs.umich.edu/media/images/tag_size_48h12.png)
+
