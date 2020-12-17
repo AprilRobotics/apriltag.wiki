@@ -7,6 +7,8 @@ This page will guide you through the process of setting up AprilTag.
   * [C](#c)
   * [Matlab](#matlab)
   * [Julia](#julia)
+- [Upgrading from AprilTag 2](#upgrading-from-aprilTag-2)
+- [OpenCV Integration](#opencv-integration)
 - [Tuning the Detector Parameters](#tuning-the-detector-parameters)
   * [Increasing speed.](#increasing-speed)
   * [Increasing detection distance.](#increasing-detection-distance)
@@ -64,6 +66,38 @@ Provided by third-party [here](https://github.com/alddiaz/MATLAB_AprilTag3).
 ## Julia
 
 Provided by third-party [here](https://github.com/JuliaRobotics/AprilTags.jl)
+
+
+# Upgrading from AprilTag 2
+For most use-cases this should be a drop in replacement.
+
+* The options refine_decode, refine_pose, and black_border have been removed.
+* If you have generated your own families, you will need to regenerate the c code for those families. The java code however does not need to be regenerated so this should be quick and easy.
+
+
+# OpenCV Integration
+
+Note that this library has no external dependencies. Most applications
+will require, at minimum, a method for acquiring images.
+
+See example/opencv_demo.cc for an example of using AprilTag in C++ with OpenCV.
+This example application can be built by executing the following:
+
+    $ cd examples
+    $ make opencv_demo
+
+Image data in a cv::Mat object can be passed to AprilTag without creating
+a deep copy. Simply create an image_u8_t header for the cv::Mat data buffer:
+
+    cv::Mat img;
+
+    image_u8_t img_header = { .width = img.cols,
+        .height = img.rows,
+        .stride = img.cols,
+        .buf = img.data
+    };
+
+
 
 # Tuning the Detector Parameters
 ## Increasing speed.
