@@ -109,7 +109,7 @@ If the border of your tag is not being detected as a quadrilateral, decrease qua
 If the border of the tag is detected then experiment with changing decode_sharpening.
 
 # Pose Estimation.
-We provide a method for computing the pose of the tag as follows (alternately use OpenCv with SOLVEPNP_IPPE_SQUARE). You will need to include the apriltag_pose.h header file and then call the estimate_tag_pose function as follows:
+We provide a method for computing the pose of the tag as follows (alternately use OpenCv's Pnp solver with SOLVEPNP_IPPE_SQUARE). You will need to include the apriltag_pose.h header file and then call the estimate_tag_pose function as follows:
 
     // First create an apriltag_detection_info_t struct using your known parameters.
     apriltag_detection_info_t info;
